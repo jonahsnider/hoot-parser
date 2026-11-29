@@ -215,8 +215,8 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.11)(@vitest/browser-preview@5.1.1)(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@26.6.11)(@typescript/native-preview@7.0.0-dev.20260707.2)(typescript@7.0.2))
       wpilog-parser:
-        specifier: 4.4.1
-        version: 4.4.1
+        specifier: 4.5.0
+        version: 4.5.0
 
 packages:
 
@@ -1654,8 +1654,8 @@ packages:
   wpilib-struct@1.1.1:
     resolution: {integrity: sha512-8E3FEJgqp9221XV5UUlx4Gy/ci4o2Hcr/kmC+CiXjcltwg9YACwbKqT7rq7qn75BjHr01oIBWOaeAtRVRYEEcg==}
 
-  wpilog-parser@4.4.1:
-    resolution: {integrity: sha512-ZagBmeJw9erUHlgFaB0DkrTXzwiV54pm5dvdeKDRviFPdnq2X22JqJFgsvMEI1X1BHdKiEvf/hasTh7MUO1AXw==}
+  wpilog-parser@4.5.0:
+    resolution: {integrity: sha512-KVoBFayl3vg3npL/rDCeRxGTPSSkGJ23/LauHak1iVod2MWUVarWTGEtj9NK013PqLj4FgXIggRiJ4XHcuOwbA==}
     hasBin: true
 
   ws@8.23.0:
@@ -2785,7 +2785,7 @@ snapshots:
 
   wpilib-struct@1.1.1: {}
 
-  wpilog-parser@4.4.1:
+  wpilog-parser@4.5.0:
     dependencies:
       '@bomb.sh/tab': 0.0.23
       '@drizzle-team/brocli': 0.12.1
