@@ -54,6 +54,6 @@
 			"version": "26.x"
 		}
 	},
-	"packageManager": "pnpm@12.23.0",
+	"packageManager": "pnpm@12.25.1",
 	"tsdocMetadata": "./dist/tsdoc-metadata.json"
 }
