@@ -144,5 +144,5 @@ test('keeps complete samples from a HOOT file cut off mid-record', () => {
 test('rejects an unsupported HOOT layout instead of decoding it as the nearest known version', () => {
 	const unknown = new Uint8Array(c21);
 	unknown[70] = 22;
-	expect(() => parseHoot(unknown).next()).toThrow('Only HOOT versions C19 and C21 are supported');
+	expect(() => parseHoot(unknown).next()).toThrow('HOOT version C22 is not supported');
 });

@@ -120,7 +120,9 @@ function* decode(bytes: Uint8Array, progress: { bytesRead: number }): Generator<
 	const version = bytes[70];
 	const layout = bytes[71];
 	if (!((version === 19 && layout === 1) || (version === 21 && layout === 2))) {
-		throw new Error('Only HOOT versions C19 and C21 are supported.');
+		throw new Error(
+			`HOOT version C${version} is not supported. Only C19 and C21 are supported; convert other versions with CTRE's Owlet.`,
+		);
 	}
 
 	const reader = new HootBitReader(bytes, headerSize);
