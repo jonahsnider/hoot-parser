@@ -14,7 +14,7 @@ const currents = [
 	['SupplyVoltage', 'V', 30, 10, 0.025, 4],
 ] as const satisfies readonly Field[];
 const motion = [
-	['Velocity', 'rot/s', 2, 19, 1 / 512],
+	['Velocity', 'rotations per second', 2, 19, 1 / 512],
 	['Position', 'rotations', 21, 27, 1 / 4096],
 ] as const satisfies readonly Field[];
 
@@ -135,10 +135,10 @@ const talonStatus: readonly Field[] = [
 	['DeviceTemp', '℃', 104, 8, 1, 0],
 	['ProcessorTemp', '℃', 112, 8, 1, 0],
 	['AncillaryDeviceTemp', '℃', 120, 8, 1, 0],
-	['RotorVelocity', 'rot/s', 130, 19, 1 / 512],
+	['RotorVelocity', 'rotations per second', 130, 19, 1 / 512],
 	['RotorPosition', 'rotations', 149, 27, 1 / 4096],
 	...atOffset(motion, 192),
-	['Acceleration', 'rot/s²', 240, 14, 0.25],
+	['Acceleration', 'rotations per second²', 240, 14, 0.25],
 	...pidOutputs.flatMap(([name, bit, width, volts, amps]): Field[] => [
 		[`PIDDutyCycle_${name}`, 'fractional', bit, width, 1 / 1024],
 		[`PIDMotorVoltage_${name}`, 'V', bit, width, volts],
@@ -150,14 +150,14 @@ const talonStatus: readonly Field[] = [
 	['RobotEnable', undefined, 317, 1, enableStates],
 	['DeviceEnable', undefined, 318, 1, enableStates],
 	['PIDPosition_Reference', 'rotations', 320, 32, pidFloat],
-	['PIDVelocity_Reference', 'rot/s', 320, 32, pidFloat],
+	['PIDVelocity_Reference', 'rotations per second', 320, 32, pidFloat],
 	// The error omits the least significant mantissa bit of the float32.
 	['PIDPosition_ClosedLoopError', 'rotations', 352, 31, (raw) => pidFloat(raw << 1)],
-	['PIDVelocity_ClosedLoopError', 'rot/s', 352, 31, (raw) => pidFloat(raw << 1)],
+	['PIDVelocity_ClosedLoopError', 'rotations per second', 352, 31, (raw) => pidFloat(raw << 1)],
 	['ConnectedMotor', undefined, 386, 4, connectedMotors],
 	['ClosedLoopSlot', undefined, 446, 2, (raw) => Math.min(raw, 2)],
-	['PIDPosition_ReferenceSlope', 'rot/s', 448, 16, 1 / 64],
-	['PIDVelocity_ReferenceSlope', 'rot/s²', 448, 16, 1 / 64],
+	['PIDPosition_ReferenceSlope', 'rotations per second', 448, 16, 1 / 64],
+	['PIDVelocity_ReferenceSlope', 'rotations per second²', 448, 16, 1 / 64],
 	['MotorOutputStatus', undefined, 465, 3, motorOutputStatuses],
 ];
 
@@ -251,7 +251,7 @@ export const hootCanFrames = new Map<number, Frame>([
 			device: 'CANcoder',
 			length: 32,
 			fields: [
-				['Velocity', 'rot/s', 0, 19, 1 / 512],
+				['Velocity', 'rotations per second', 0, 19, 1 / 512],
 				['Position', 'rotations', 19, 27, 1 / 4096],
 				['SupplyVoltage', 'V', 128, 8, 0.05, 4],
 			],

@@ -12,6 +12,14 @@ const input = fileURLToPath(new URL('./fixtures/hoot-c21.hoot', import.meta.url)
 const reference = readFileSync(new URL('./fixtures/hoot-c21.owlet-26.70.0.wpilog', import.meta.url));
 const owlet = process.env.OWLET_BIN;
 
+// Owlet writes JSON metadata with `units`, except for Timestamp, which ends its description with `Units: seconds`.
+function owletUnit(metadata: string): string | undefined {
+	if (metadata.startsWith('{')) {
+		return (JSON.parse(metadata) as { units?: string }).units;
+	}
+	return /^Units: (.+)$/mu.exec(metadata)?.[1];
+}
+
 function compareExport(wpilog: Uint8Array): Set<string> {
 	const samples = new Map<string, Map<number, Extract<HootRecord, { kind: 'sample' }>>>();
 	for (const record of parseHoot(readFileSync(input))) {
@@ -33,6 +41,7 @@ function compareExport(wpilog: Uint8Array): Set<string> {
 	for (const { entry, timestamp, payload } of records) {
 		expect(samples.get(entry.name)?.get(timestamp), `${entry.name} at ${timestamp} µs`).toMatchObject({
 			type: entry.type,
+			unit: owletUnit(entry.metadata),
 			payload: typeof payload === 'bigint' ? Number(payload) : payload,
 		});
 	}

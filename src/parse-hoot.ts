@@ -263,7 +263,7 @@ function* decode(bytes: Uint8Array, progress: { bytesRead: number }): Generator<
 						kind: 'sample',
 						name: `${path}/Timestamp`,
 						type: 'double',
-						unit: 's',
+						unit: 'seconds',
 						timestamp,
 						payload: timestamp / 1e6,
 					};
