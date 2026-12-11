@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.0.0](https://github.com/jonahsnider/hoot-parser/compare/v2.0.0...v3.0.0) (2026-12-11)
+
+
+### ⚠ BREAKING CHANGES
+
+* TalonFX and CANcoder velocity units are now `rotations per second` and `rotations per second²` instead of `rot/s` and `rot/s²`, and TalonFX Timestamp is in `seconds` instead of `s`.
+
+### Features
+
+* name the unsupported HOOT version in the error ([8b89e23](https://github.com/jonahsnider/hoot-parser/commit/8b89e23ce1c4e0860921e18b154b481c6a304484))
+* use Owlet's unit names for CTRE device signals ([f169daf](https://github.com/jonahsnider/hoot-parser/commit/f169daf10e8cb83c2739e317973d92ac5bce09d1))
+
 ## [2.0.0](https://github.com/jonahsnider/hoot-parser/compare/v1.1.0...v2.0.0) (2026-11-27)
 
 
